@@ -115,8 +115,8 @@ La organizzano i maestri dei bambini di due parrocchie, una volta l'anno, a sett
 - **Hosting**: Oracle Cloud Always Free in una regione UE, senza Pay As You Go, quindi nessun
   costo possibile. Backup cifrati fuori sede. Stack portabile (immagine del container più dump
   del database) per passare più avanti a una macchina pagata dalla comunità. Dominio gratuito
-  eu.org e invio delle email con Mailjet (piano gratuito). Dettagli e fornitori in
-  `docs/03-privacy.md`.
+  eu.org (poi un sottodominio del dominio di una delle due parrocchie, 2026-12-21) e invio delle
+  email con Mailjet (piano gratuito). Dettagli e fornitori in `docs/03-privacy.md`.
 - **Primo rilascio** (pronto per giugno 2027): login con magic link; convivenza con date, luogo,
   quote e maestri affidatari; pagina informativa al posto della lettera ai genitori; iscrizione,
   che è anche la manleva; iscrizione dal cartaceo inserita da un maestro; check-in dal telefono;
@@ -1339,3 +1339,15 @@ API REST di configurazione con il token personale di un maestro. Un branch e una
 **Un test che falliva fra le 23 e mezzanotte (TALITA-21, dopo il merge)**
 
 - **`ApiTokenTests` t21 c12** metteva la riga vecchia del registro a «adesso meno 31 giorni» con un `OffsetDateTime`, che tiene lo scarto da UTC di adesso. Nel mese dopo la fine dell'ora legale, dalle 23 in poi, quel momento cade nel primo giorno che il registro tiene, e il job giustamente non lo cancella. Il test falliva solo quando l'orologio dei test (l'ora vera più quanto lo spostano gli altri test) era fra le 23 e mezzanotte: per questo è passato sul branch ed è fallito su `main` con lo stesso codice. Ora il test mette una riga un secondo prima del primo giorno tenuto, che va via, e una all'inizio di quel giorno, che resta, con `RetentionPolicy.apiRequestsKeptFrom`. Il codice dell'app non cambia.
+
+## 2026-12-21: il dominio è un sottodominio di quello di una parrocchia (TALITA-9)
+
+- **Talità sta su un sottodominio del dominio di una delle due parrocchie**, che gestisce Matteo, invece che su un dominio eu.org. La richiesta a eu.org è partita il 31 ottobre, dopo un primo rifiuto per un indirizzo incompleto, e a fine dicembre non ha ancora una risposta. Il deploy (TALITA-8) e il mittente delle email (TALITA-9) hanno bisogno di un dominio, e dopo la messa in produzione il dominio non si cambia senza far perdere le passkey (`docs/04-ambiente.md`).
+- **Le altre strade scartate.** `talita.dedyn.io` (deSEC) non si può creare: deSEC ha sospeso le nuove registrazioni su dedyn.io dal 21 settembre 2026, senza una data di riapertura. Lo ha notato CodeRabbit nella PR #20, chiusa senza merge. Un dominio a pagamento no: i nomi corti in `.it`, `.eu` e `.de` sono già occupati, e per un nome di ripiego non vale la spesa. I servizi gratuiti di sottodomini condivisi (per esempio `dpdns.org`) hanno molti abusi e una cattiva reputazione per la posta, e in `pp.ua` il numero di telefono del titolare è pubblico.
+- **Perché il dominio della parrocchia**: è gratuito, ha una reputazione pulita per la posta e lo gestisce Matteo, quindi i record si mettono senza chiedere a nessuno. Servono il record dell'indirizzo del server e quelli di Mailjet (SPF e DKIM) per il sottodominio, nel DNS dove il dominio sta già: deSEC non serve. Il servizio DNS non riceve dati personali (`docs/03-privacy.md`, «Fornitori che ricevono dati»).
+- **Il nome non va nel repo, nei ticket né nelle PR**, perché contiene il nome della parrocchia. Sta solo nella configurazione del server (`TALITA_PUBLIC_URL`, `TALITA_MAIL_FROM`). Nei documenti si scrive «un sottodominio del dominio di una delle due parrocchie».
+- **Prima della produzione** (in `docs/03-privacy.md`, «Prima del rilascio»):
+  - l'ok della parrocchia, perché il dominio è suo e Talità compare sotto il suo nome, mentre il titolare dei dati resta Matteo, come dicono le informative;
+  - la prova della posta: Mailjet verifica il sottodominio con SPF e DKIM, e una mail vera arriva nella posta in arrivo, non nello spam, su caselle di almeno due fornitori diversi. Se finisce nello spam si corregge prima del deploy, perché dopo il dominio non si cambia.
+- **Il dominio della parrocchia non deve scadere** finché si usa Talità: il suo rinnovo diventa una cosa di cui Talità ha bisogno. Se un giorno la parrocchia lo lasciasse, il cambio di nome segue `docs/04-ambiente.md` e fa perdere le passkey.
+- **La richiesta a eu.org resta aperta, ma non serve più.** Se arriva, il dominio non cambia.

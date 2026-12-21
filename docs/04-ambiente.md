@@ -74,8 +74,8 @@ server SMTP configurabile. Mai un servizio vero in sviluppo e nei test.
   promemoria** (`talita.mail.reminder-daily-limit`), così un invio dei maestri non toglie mai un link di accesso a un genitore. Insieme sono 190, sotto le 200 al giorno e le 6.000 al mese del piano
   gratuito di Mailjet, che valgono per tutto l'account. Un invio di promemoria che supera quello che resta della quota non parte: la pagina dice quanti se ne possono ancora mandare.
 - **Provare i promemoria in sviluppo**: con `./gradlew bootRun` e Mailpit (`http://localhost:8026`) un maestro apre il dettaglio di una convivenza con le iscrizioni aperte e tocca «Manda il promemoria»; le mail
-  arrivano in Mailpit, con il collegamento per smettere (`http://localhost:8081/promemoria/smetti?codice=…`) e l'intestazione `List-Unsubscribe`. In produzione servono il dominio verificato in Mailjet, con SPF e DKIM
-  (TALITA-9): fino ad allora i promemoria si provano solo con Mailpit. Il collegamento per smettere e il codice non vanno mai nel log.
+  arrivano in Mailpit, con il collegamento per smettere (`http://localhost:8081/promemoria/smetti?codice=…`) e l'intestazione `List-Unsubscribe`. In produzione servono il dominio verificato in Mailjet, con SPF e DKIM,
+  e una mail vera che arriva nella posta in arrivo e non nello spam (TALITA-9, `docs/03-privacy.md`, «Prima del rilascio»): fino ad allora i promemoria si provano solo con Mailpit. Il collegamento per smettere e il codice non vanno mai nel log.
 
 ## Variabili d'ambiente
 
