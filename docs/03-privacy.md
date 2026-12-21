@@ -359,6 +359,10 @@ ancora un segnaposto):
 - **cookie e accesso** (TALITA-15): la verifica che i cookie tecnici bastano con l'informativa e senza banner (sopra, «Base giuridica»);
 - **passkey e conferma sui dispositivi veri** (le prova Matteo, perché gli e2e usano Chromium con un autenticatore virtuale): casella, passkey e conferma su iPhone (Safari) e Android (Chrome), sul dominio vero, e la conferma dal computer con il telefono (QR);
 - **il dominio di `talita.public-url` non cambia più dopo il rilascio**: le passkey sono legate al nome del sito, e cambiandolo non valgono più (`docs/04-ambiente.md` dice cosa fa il titolare);
+- **il dominio e la posta** (TALITA-9, `docs/05-decisioni.md` del 21/12/2026):
+  - l'ok della parrocchia al sottodominio del suo dominio;
+  - la verifica del sottodominio in Mailjet, con SPF e DKIM;
+  - una mail vera che arriva nella posta in arrivo, non nello spam, su caselle di almeno due fornitori diversi. Se finisce nello spam si corregge prima del deploy, perché dopo il dominio non si cambia;
 - l'indirizzo vero del titolare (TALITA-9).
 
 ## Diritti degli interessati
