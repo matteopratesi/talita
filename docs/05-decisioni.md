@@ -115,8 +115,8 @@ La organizzano i maestri dei bambini di due parrocchie, una volta l'anno, a sett
 - **Hosting**: Oracle Cloud Always Free in una regione UE, senza Pay As You Go, quindi nessun
   costo possibile. Backup cifrati fuori sede. Stack portabile (immagine del container più dump
   del database) per passare più avanti a una macchina pagata dalla comunità. Dominio gratuito
-  eu.org e invio delle email con Mailjet (piano gratuito). Dettagli e fornitori in
-  `docs/03-privacy.md`.
+  eu.org (poi `talita.dedyn.io`, 2026-12-21) e invio delle email con Mailjet (piano gratuito).
+  Dettagli e fornitori in `docs/03-privacy.md`.
 - **Primo rilascio** (pronto per giugno 2027): login con magic link; convivenza con date, luogo,
   quote e maestri affidatari; pagina informativa al posto della lettera ai genitori; iscrizione,
   che è anche la manleva; iscrizione dal cartaceo inserita da un maestro; check-in dal telefono;
@@ -1339,3 +1339,10 @@ API REST di configurazione con il token personale di un maestro. Un branch e una
 **Un test che falliva fra le 23 e mezzanotte (TALITA-21, dopo il merge)**
 
 - **`ApiTokenTests` t21 c12** metteva la riga vecchia del registro a «adesso meno 31 giorni» con un `OffsetDateTime`, che tiene lo scarto da UTC di adesso. Nel mese dopo la fine dell'ora legale, dalle 23 in poi, quel momento cade nel primo giorno che il registro tiene, e il job giustamente non lo cancella. Il test falliva solo quando l'orologio dei test (l'ora vera più quanto lo spostano gli altri test) era fra le 23 e mezzanotte: per questo è passato sul branch ed è fallito su `main` con lo stesso codice. Ora il test mette una riga un secondo prima del primo giorno tenuto, che va via, e una all'inizio di quel giorno, che resta, con `RetentionPolicy.apiRequestsKeptFrom`. Il codice dell'app non cambia.
+
+## 2026-12-21: il dominio è talita.dedyn.io (TALITA-9)
+
+- **`talita.dedyn.io` su deSEC al posto di un dominio eu.org.** La richiesta per `talita.it.eu.org` è partita il 31 ottobre, dopo un primo rifiuto per un indirizzo incompleto, e a fine dicembre non ha ancora una risposta. Il deploy (TALITA-8) e il mittente delle email (TALITA-9) hanno bisogno di un dominio. Dopo la messa in produzione il dominio non si cambia senza far perdere le passkey (`docs/04-ambiente.md`): meglio sceglierlo adesso.
+- **Perché dedyn.io**: è gratuito come eu.org, il nome si crea subito dall'account deSEC senza un'approvazione a mano, e i record DNS, compresi quelli per Mailjet, stanno nello stesso account. deSEC riceve solo i record DNS, nessun dato personale.
+- **Da provare prima della produzione**: che Mailjet accetti `talita.dedyn.io` come dominio del mittente, con SPF e DKIM, e che le mail arrivino nella posta in arrivo e non nello spam. Un dominio di DNS dinamico può avere una reputazione peggiore: se le mail non arrivano, la scelta si riapre prima del deploy.
+- **La richiesta a eu.org resta aperta, ma non ci si conta**: se arrivasse dopo la messa in produzione, il dominio non cambia.
